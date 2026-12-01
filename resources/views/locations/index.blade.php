@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Mağazalar')
-@section('page-title', 'BİM Mağazaları')
+@section('page-title', 'Mağazalar')
 @section('breadcrumb', 'Operasyon / Mağazalar')
 
 @section('topbar-actions')

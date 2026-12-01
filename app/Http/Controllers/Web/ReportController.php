@@ -24,14 +24,16 @@ class ReportController extends Controller
             ->when($request->status,    fn($q) => $q->where('status', $request->status))
             ->when($request->priority,  fn($q) => $q->where('priority', $request->priority));
 
-        $orders = $query->latest()->paginate(30)->withQueryString();
+        $orders = (clone $query)->latest()->paginate(30)->withQueryString();
 
+        // Her özet kendi kopyası üzerinden: filtreler birbirine eklenmesin.
         $summary = [
-            'total'     => $query->count(),
-            'completed' => $query->where('status', 'completed')->count(),
-            'overdue'   => $query->where('sla_breached', true)->count(),
-            'avg_hours' => $query->where('status', 'completed')
-                ->selectRaw('AVG(TIMESTAMPDIFF(HOUR, assigned_at, completed_at)) as avg')
+            'total'     => (clone $query)->count(),
+            'completed' => (clone $query)->where('status', 'completed')->count(),
+            'overdue'   => (clone $query)->where('sla_breached', true)->count(),
+            'avg_hours' => (clone $query)->where('status', 'completed')
+                ->whereNotNull('assigned_at')->whereNotNull('completed_at')
+                ->selectRaw('AVG('.WorkOrder::hoursBetweenSql('assigned_at', 'completed_at').') as avg')
                 ->value('avg'),
         ];
 
@@ -46,7 +48,7 @@ class ReportController extends Controller
             'workOrders as sla_breached'     => fn($q) => $q->where('sla_breached', true),
         ])
         ->with(['workOrders' => fn($q) => $q->where('status', 'completed')
-            ->selectRaw('assigned_subcontractor_id, AVG(TIMESTAMPDIFF(HOUR, assigned_at, completed_at)) as avg_hours')
+            ->selectRaw('assigned_subcontractor_id, AVG('.WorkOrder::hoursBetweenSql('assigned_at', 'completed_at').') as avg_hours')
             ->groupBy('assigned_subcontractor_id')
         ])
         ->when($request->status, fn($q) => $q->where('status', $request->status))

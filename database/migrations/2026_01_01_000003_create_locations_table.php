@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('locations', function (Blueprint $table) {
             $table->id();
-            $table->string('name');                            // "BİM - Kadıköy Mağaza 1"
-            $table->string('code')->unique()->nullable();      // "BIM-KDK-001"
+            $table->string('name');                            // "Market - Kadıköy Mağaza 1"
+            $table->string('code')->unique()->nullable();      // "MKT-KDK-001"
             $table->string('city');
             $table->string('district')->nullable();
             $table->text('address');

@@ -68,7 +68,7 @@ class Subcontractor extends Model
             ->where('status', 'completed')
             ->whereNotNull('completed_at')
             ->whereNotNull('assigned_at')
-            ->selectRaw('AVG(TIMESTAMPDIFF(HOUR, assigned_at, completed_at)) as avg_hours')
+            ->selectRaw('AVG('.WorkOrder::hoursBetweenSql('assigned_at', 'completed_at').') as avg_hours')
             ->value('avg_hours');
     }
 }

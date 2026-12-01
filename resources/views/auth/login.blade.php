@@ -61,6 +61,11 @@
         }
         .btn-login:hover { background: #1d4ed8; }
         .footer-note { text-align: center; font-size: 12px; color: #9ca3af; margin-top: 24px; }
+        .demo-box { margin-bottom: 20px; padding: 12px 14px; border: 1px solid #bfdbfe; background: #eff6ff; border-radius: 8px; font-size: 13px; color: #374151; }
+        .demo-box strong { color: #1d4ed8; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+        .demo-box code { font-family: ui-monospace, monospace; font-weight: 600; color: #111827; user-select: all; }
+        .demo-box button { margin-top: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: #1d4ed8; background: #fff; border: 1px solid #bfdbfe; border-radius: 6px; cursor: pointer; }
+        .demo-box button:hover { background: #dbeafe; }
     </style>
 </head>
 <body>
@@ -69,6 +74,17 @@
             <h1>Teknik Servis<br>Yönetim Sistemi</h1>
             <p>Hesabınıza giriş yapın</p>
         </div>
+
+        @if (config('app.demo_login'))
+            <div class="demo-box">
+                <strong>Demo hesaplar · şifre <code>Demo1234!</code></strong><br>
+                Yönetici: <code>admin@teknikservis.test</code><br>
+                Operasyon: <code>operasyon@teknikservis.test</code><br>
+                Depo: <code>depo@teknikservis.test</code><br>
+                <button type="button" onclick="document.getElementById('email').value='admin@teknikservis.test';document.getElementById('password').value='Demo1234!';">Yönetici olarak doldur</button>
+                <div style="margin-top:6px;font-size:11px;color:#6b7280;">Demo veriler her gece sıfırlanır.</div>
+            </div>
+        @endif
 
         <form action="{{ route('login.post') }}" method="POST">
             @csrf

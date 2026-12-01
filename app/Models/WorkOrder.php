@@ -99,6 +99,19 @@ class WorkOrder extends Model
         return $this->hasMany(StockMovement::class);
     }
 
+    /**
+     * İki zaman sütunu arasındaki farkı saat olarak veren SQL ifadesi.
+     * MySQL'de TIMESTAMPDIFF, SQLite'ta julianday, PostgreSQL'de EXTRACT(EPOCH) kullanılır.
+     */
+    public static function hoursBetweenSql(string $from, string $to): string
+    {
+        return match (static::query()->getConnection()->getDriverName()) {
+            'sqlite' => "((julianday($to) - julianday($from)) * 24)",
+            'pgsql' => "(EXTRACT(EPOCH FROM ($to - $from)) / 3600)",
+            default => "TIMESTAMPDIFF(HOUR, $from, $to)",
+        };
+    }
+
     public function isSlaBreached(): bool
     {
         return $this->sla_due_at && now()->isAfter($this->sla_due_at) && $this->status !== 'completed';

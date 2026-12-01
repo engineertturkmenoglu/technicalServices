@@ -1,8 +1,8 @@
 # Teknik Servis Operasyon Yönetim Sistemi
 
-BİM mağazalarına teknik servis veren firmalar için geliştirilmiş web tabanlı operasyon yönetim platformu.
+Zincir mağazalara teknik servis veren firmalar için geliştirilmiş web tabanlı operasyon yönetim platformu.
 
-**Stack:** Laravel 11 · MySQL 8 · Redis · Nginx · Docker (OrbStack)
+**Stack:** Laravel 12 · MySQL 8 · Redis · Nginx · Docker (OrbStack)
 
 ---
 
@@ -57,8 +57,8 @@ make cache-clear  # Cache temizle
 | Redis     | localhost:6379           |
 
 **Admin Hesabı:**
-- E-posta: `admin@techserv.local`
-- Şifre: `Admin123!`
+- E-posta: `admin@teknikservis.test` (şifre `Demo1234!`)
+- Diğer demo hesaplar: `operasyon@teknikservis.test`, `depo@teknikservis.test`
 
 ---
 
@@ -126,7 +126,7 @@ technicalServices/
 
 - `roles`, `users` — Kullanıcı ve rol yönetimi
 - `subcontractors`, `subcontractor_technicians`, `subcontractor_payments` — Taşeron
-- `locations` — BİM mağazaları
+- `locations` — mağazalar
 - `work_orders`, `work_order_status_logs`, `work_order_attachments` — İş emirleri
 - `warehouses`, `materials`, `stock_levels`, `stock_movements` — Stok
 - `stock_transfers`, `stock_transfer_items` — Depolar arası transfer

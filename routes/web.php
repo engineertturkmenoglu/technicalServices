@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('subcontractors', SubcontractorController::class);
     Route::get('subcontractors/{subcontractor}/performance', [SubcontractorController::class, 'performance'])->name('subcontractors.performance');
 
-    // Lokasyonlar (BİM Mağazaları)
+    // Lokasyonlar (mağazalar)
     Route::resource('locations', LocationController::class);
 
     // Depo & Stok

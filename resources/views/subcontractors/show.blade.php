@@ -164,7 +164,7 @@
             <div class="card-header"><span class="card-title">Özet İstatistik</span></div>
             <div class="card-body">
                 <div style="text-align:center;padding:12px 0;">
-                    <div style="font-size:36px;font-weight:700;color:var(--primary);">{{ $subcontractor->work_orders->count() }}</div>
+                    <div style="font-size:36px;font-weight:700;color:var(--primary);">{{ $subcontractor->workOrders()->count() }}</div>
                     <div style="font-size:13px;color:var(--gray-400);">Toplam İş Emri</div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">

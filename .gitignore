@@ -1,32 +1,31 @@
-# Laravel uygulama dizini (git'e commit etme, composer ile yönetilir)
-src/vendor/
-src/node_modules/
-src/.env
-src/storage/logs/
-src/storage/framework/cache/
-src/storage/framework/sessions/
-src/storage/framework/views/
-src/bootstrap/cache/
-src/public/hot
-
-# Docker volumes
-mysql_data/
-
-# macOS
+*.log
 .DS_Store
-.AppleDouble
-.LSOverride
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/vendor
+Homestead.json
+Homestead.yaml
+Thumbs.db
 
-# IDE
+# macOS / IDE
+.DS_Store
 .idea/
 .vscode/
-*.swp
-*.swo
-
-# Environment
-.env
-
-.claude/settings.local.json
-.phpunit.result.cache
-.DS_Store
 .env.docker
+.claude/settings.local.json

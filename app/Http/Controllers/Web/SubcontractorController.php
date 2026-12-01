@@ -85,12 +85,19 @@ class SubcontractorController extends Controller
             'sla_breached'     => $subcontractor->workOrders()->where('sla_breached', true)->count(),
         ];
 
+        // Son 12 ay, ay bazında (veritabanından bağımsız: gruplama PHP tarafında).
         $monthlyOrders = $subcontractor->workOrders()
-            ->selectRaw('YEAR(created_at) as year, MONTH(created_at) as month, count(*) as total, sum(status = "completed") as completed')
-            ->groupByRaw('YEAR(created_at), MONTH(created_at)')
-            ->orderByRaw('YEAR(created_at) DESC, MONTH(created_at) DESC')
-            ->limit(12)
-            ->get();
+            ->where('created_at', '>=', now()->subMonths(11)->startOfMonth())
+            ->get(['created_at', 'status'])
+            ->groupBy(fn ($o) => $o->created_at->format('Y-m'))
+            ->sortKeysDesc()
+            ->map(fn ($rows, $ym) => (object) [
+                'year'      => (int) substr($ym, 0, 4),
+                'month'     => (int) substr($ym, 5, 2),
+                'total'     => $rows->count(),
+                'completed' => $rows->where('status', 'completed')->count(),
+            ])
+            ->values();
 
         return view('subcontractors.performance', compact('subcontractor', 'stats', 'monthlyOrders'));
     }

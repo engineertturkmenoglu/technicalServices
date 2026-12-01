@@ -17,13 +17,13 @@
             <div class="card-body">
                 <div class="form-group">
                     <label class="form-label">Mağaza Adı *</label>
-                    <input type="text" name="name" class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}" value="{{ old('name') }}" placeholder="BİM - Kadıköy M1" required>
+                    <input type="text" name="name" class="form-control {{ $errors->has('name') ? 'is-invalid' : '' }}" value="{{ old('name') }}" placeholder="Market - Kadıköy M1" required>
                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                 </div>
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label class="form-label">Mağaza Kodu</label>
-                        <input type="text" name="code" class="form-control {{ $errors->has('code') ? 'is-invalid' : '' }}" value="{{ old('code') }}" placeholder="BIM-KDK-001">
+                        <input type="text" name="code" class="form-control {{ $errors->has('code') ? 'is-invalid' : '' }}" value="{{ old('code') }}" placeholder="MKT-KDK-001">
                         @error('code')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="form-group">

@@ -65,6 +65,6 @@ class StockMovement extends Model
             'out_scrap'      => 'Hurda',
             'out_transfer'   => 'Transfer Çıkışı',
             default          => $this->type,
-        ];
+        };
     }
 }
