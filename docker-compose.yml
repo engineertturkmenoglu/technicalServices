@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: tekservis_app
+    restart: unless-stopped
+    working_dir: /var/www
+    volumes:
+      - .:/var/www
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - tekservis
+
+  nginx:
+    image: nginx:1.25-alpine
+    container_name: tekservis_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - tekservis
+
+  mysql:
+    image: mysql:8.0
+    container_name: tekservis_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-techserv}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret}
+      MYSQL_USER: ${DB_USERNAME:-techserv_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-techserv_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_secret"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - tekservis
+
+  redis:
+    image: redis:7-alpine
+    container_name: tekservis_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - tekservis
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  tekservis:
+    driver: bridge
